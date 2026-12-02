@@ -21,7 +21,7 @@ On the Windows victim, an administrator ran:
 net user SOARTest07 * /add
 ```
 
-![Windows account SOARTest07 created successfully](images/windows-test-account-created.jpg)
+![Original Windows PowerShell terminal showing net user SOARTest07 account created successfully](images/windows-test-account-created.webp)
 
 **Observed:** `The command completed successfully.`
 
