@@ -6,6 +6,16 @@ AutoSentrix is a cybersecurity lab project integrating **Wazuh SIEM**, **n8n SOA
 
 > **Lab demonstration, not a production-ready security control.** The verified setup used an IP-restricted HTTP webhook without request authentication and a highly privileged SSH account. Use only in a controlled, isolated environment. A successful lab test does not establish that the workflow is safe on production systems.
 
+## 📖 Start here — Full Project Report
+
+**[📘 READ THE FULL AUTOSENTRIX PROJECT REPORT](docs/FULL_PROJECT_REPORT.md)**
+
+The report includes **abstract, objectives, architecture, methodology, laboratory setup, seven-node workflow, exact source-code links, step-by-step reproduction, eight live-test checkpoints, results, limitations and future work**.
+
+For hands-on reproduction: **[Step-by-Step Installation](docs/REPRODUCE.md)** · **[Configure n8n](docs/N8N_WORKFLOW.md)** · **[Live-Test Evidence](docs/TESTING.md)**.
+
+> **Image note:** The repository currently contains an architecture SVG. The actual screenshots and original 27-page illustrated Word report have **not yet** been transferred to GitHub. The testing guide provides the recorded outcomes and verification commands.
+
 ## Verified result
 
 On **2 December 2026**, the lab created test account **SOARTest07** on Windows. Wazuh rule **100301** detected account creation, n8n delivered the Gmail approval request, and the approved SSH action returned `code: 0` and `SUCCESS: Deleted account SOARTest07`. An independent `Get-LocalUser -Name SOARTest07` check returned *user not found*. The Wazuh dashboard also showed the subsequent **4726** deletion event.
