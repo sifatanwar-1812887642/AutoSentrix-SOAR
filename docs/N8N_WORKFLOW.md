@@ -18,6 +18,10 @@ Webhook -> If (True) -> Send message and wait for response
 - Authentication: **None** in the historical lab; this is not secure enough for production.
 - Save and Publish/Activate to register the production webhook.
 
+**Actual n8n Webhook configuration screenshot** — this image shows the `10.0.2.6` IP allowlist and belongs here, **not** in the Windows account-creation live-test step:
+
+![n8n Webhook settings with IP allowlist 10.0.2.6](images/n8n-webhook-configuration.jpg)
+
 ## 2. If
 Use **AND**:
 - `{{ $json.body.rule.id }}` → **is equal to** → `100301`
