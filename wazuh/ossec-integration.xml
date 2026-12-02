@@ -1,0 +1,7 @@
+<!-- Place INSIDE the existing <ossec_config> element of /var/ossec/etc/ossec.conf -->
+<integration>
+  <name>custom-n8n-response</name>
+  <hook_url>http://10.0.2.7:5678/webhook/wazuh-response</hook_url>
+  <rule_id>100301</rule_id>
+  <alert_format>json</alert_format>
+</integration>
