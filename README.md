@@ -16,7 +16,7 @@ The report includes **abstract, objectives, architecture, methodology, laborator
 
 For hands-on reproduction: **[Step-by-Step Installation](docs/REPRODUCE.md)** · **[Configure n8n](docs/N8N_WORKFLOW.md)** · **[Live-Test Evidence](docs/TESTING.md)**.
 
-> **Image note:** The repository currently contains an architecture SVG. The **Wazuh Event 4726 screenshot** is now available on the [Results page](docs/RESULTS.md). Other live-test screenshots and the original 27-page illustrated Word report are not yet transferred to GitHub. The testing guide provides the recorded outcomes and verification commands.
+> **Image note:** The repository currently contains an architecture SVG. The **Wazuh Event 4726 screenshot** is now available on the [Results page](docs/RESULTS.md). SSH success, Windows Account Not Found, and Wazuh dashboard screenshots are also available on the [Results page](docs/RESULTS.md). Gmail approval screenshots and the 27-page Word report remain outside GitHub. The testing guide provides the recorded outcomes and verification commands.
 
 ## Verified result
 
