@@ -1,0 +1,10 @@
+<!-- Lab-only example snippet. Merge with existing local rules; avoid duplicate IDs. -->
+<group name="windows,identity,rogue_admin,">
+  <rule id="100301" level="10">
+    <if_sid>60109</if_sid>
+    <description>Rogue administrator simulation: New account created $(win.eventdata.targetUserName)</description>
+    <mitre>
+      <id>T1136</id>
+    </mitre>
+  </rule>
+</group>
