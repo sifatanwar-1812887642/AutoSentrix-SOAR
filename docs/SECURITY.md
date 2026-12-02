@@ -4,8 +4,8 @@ AutoSentrix is a controlled **educational lab**. The published example records a
 
 ## Known limitations
 
-1. **Unauthenticated inbound webhook.** The recorded n8n Webhook used \`Authentication: None\` and relied on an IP allowlist. IP allowlisting is not request-level identity verification. Use TLS, signed requests or an authenticated reverse proxy, and strict network policy.
-2. **High-privilege SSH account.** The proof of concept added \`n8n-ssh\` to local Administrators to allow \`Remove-LocalUser\`. Use a narrowly constrained, auditable Windows service/response mechanism rather than a broad interactive Administrator credential.
+1. **Unauthenticated inbound webhook.** The recorded n8n Webhook used `Authentication: None` and relied on an IP allowlist. IP allowlisting is not request-level identity verification. Use TLS, signed requests or an authenticated reverse proxy, and strict network policy.
+2. **High-privilege SSH account.** The proof of concept added `n8n-ssh` to local Administrators to allow `Remove-LocalUser`. Use a narrowly constrained, auditable Windows service/response mechanism rather than a broad interactive Administrator credential.
 3. **Approval binding.** The flow checked the Gmail approval boolean and Wazuh event fields, but did not cryptographically bind the approval to one authenticated, immutable alert. Protect against forged/replayed incident messages and execution-data substitution.
 4. **Sensitive data.** Gmail credentials, SSH secrets, Wazuh API tokens, raw incident payloads, and private host details should never be committed to a public repository.
 5. **Destructive action.** Deleting an account is irreversible and might disrupt legitimate activity. In a real environment, favor reversible disable/quarantine, change-control authorization, inventory checks, and rollback plans.
@@ -24,4 +24,4 @@ AutoSentrix is a controlled **educational lab**. The published example records a
 
 ## Responsible use
 
-Run only on systems and disposable accounts for which you have explicit authorization. The successful test proved the lab flow with \`SOARTest07\`; it did not certify production security.
+Run only on systems and disposable accounts for which you have explicit authorization. The successful test proved the lab flow with `SOARTest07`; it did not certify production security.
