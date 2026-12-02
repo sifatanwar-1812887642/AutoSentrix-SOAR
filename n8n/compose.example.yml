@@ -1,0 +1,20 @@
+# Reproducible lab example, NOT the original recovered Compose file.
+# Keep this environment on an isolated NAT-only/private lab network.
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n
+    restart: unless-stopped
+    ports:
+      - "10.0.2.7:5678:5678"
+    environment:
+      - GENERIC_TIMEZONE=Asia/Dhaka
+      - TZ=Asia/Dhaka
+      - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true
+      - N8N_RUNNERS_ENABLED=true
+      # HTTP-only private lab. Use HTTPS and secure cookies in production.
+      - N8N_SECURE_COOKIE=false
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+volumes:
+  n8n_data:
