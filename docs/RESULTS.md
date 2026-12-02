@@ -67,6 +67,25 @@ Get-LocalUser : User SOARTest07 was not found.
 
 Wazuh received **Windows Event ID 4726** (user account deleted), associated with rule **60111**. The deletion event named `SOARTest07`.
 
+### Exact fields from the original Wazuh Event 4726 screenshot
+
+The screenshot supplied with the project report shows the following **actual Wazuh Document Details** (not a reconstruction):
+
+| Wazuh field | Observed value |
+|---|---|
+| `data.win.eventdata.targetUserName` | `SOARTest07` |
+| `data.win.eventdata.targetSid` | `S-1-5-21-1024240460-4083470342-2122394320-1022` |
+| `data.win.eventdata.targetDomainName` | `transmit` |
+| `data.win.system.channel` | `Security` |
+| `data.win.system.computer` | `transmit` |
+| `data.win.system.eventID` | `4726` |
+| `data.win.system.eventRecordID` | `109012` |
+| `data.win.system.message` | `A user account was deleted.` |
+
+**Evidence interpretation:** the screenshot identifies the same `SOARTest07` account and SID as the approved deletion, with the Windows audit event for user-account deletion. Together with Windows `UserNotFound`, this corroborates the successful removal.
+
+**Screenshot file status:** the original screenshot exists in the project's illustrated report, but its image bytes have not yet been committed to this repository. This table is an accurate transcription, not an embedded image.
+
 ## Screenshot provenance
 
 Original screenshots of all six checkpoints are embedded in the **AutoSentrix Professional / Illustrated Academic Word reports**, including:
