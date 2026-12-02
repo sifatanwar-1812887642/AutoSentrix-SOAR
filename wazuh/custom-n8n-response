@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""Wazuh custom integration forwarding rule 100301 to the lab n8n webhook.
+
+Wazuh integration argv convention: argv[1] = JSON alert file;
+argv[3] = configured hook_url. HTTP-only transport matches the *isolated*
+lab demonstration; authenticate/sign requests and use TLS in production.
+"""
+import json
+import sys
+import urllib.request
+
+
+def main():
+    alert_file = sys.argv[1]
+    webhook_url = sys.argv[3]
+
+    with open(alert_file, encoding="utf-8") as file:
+        alert = json.load(file)
+
+    if str(alert.get("rule", {}).get("id")) != "100301":
+        return
+
+    request = urllib.request.Request(
+        webhook_url,
+        data=json.dumps(alert).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(request, timeout=10) as response:
+        print("n8n HTTP Status:", response.status)
+
+
+if __name__ == "__main__":
+    main()
