@@ -107,7 +107,7 @@ The following are **observed results of the original laboratory test**, not simu
 | **07** | Check Windows independently | `Get-LocalUser -Name SOARTest07` returned **user not found** |
 | **08** | Corroborate audit trail | Wazuh showed Windows Event **4726** for account deletion |
 
-The source project Word report contains the original live-test screenshots. **The original Wazuh Event 4726 screenshot is now published in the [Results page](RESULTS.md); the SSH success, Windows PowerShell not-found, and Wazuh dashboard screenshots are now also embedded on the Results page. Gmail approval screenshots are not yet embedded.** Do not interpret the architecture illustration as a real screenshot.
+The source Word report and this repository's [Results gallery](RESULTS.md) contain the original live-test screenshots. **All original lab screenshots—including detection, account SID, Gmail approval, SSH output, Windows verification, and Wazuh Event 4726—are now published in the [Live Test Results gallery](RESULTS.md).** Do not interpret the architecture illustration as a real screenshot.
 
 See [TESTING.md](TESTING.md) for validation commands, observed errors and checkpoints.
 
@@ -132,7 +132,7 @@ See [SECURITY.md](SECURITY.md) for the detailed risk register and hardening reco
 - Use a least-privilege Windows response service instead of an administrator SSH shell.
 - Prefer reversible disable/quarantine before permanent account removal.
 - Add robust error handling, review/audit logs, rollback considerations, and automated negative testing.
-- Export a **sanitized** n8n workflow and publish redacted screenshots for more convenient reproduction.
+- Export a **sanitized** n8n workflow and review/redact screenshot contents as needed before broader sharing.
 
 ## 10. Conclusion
 
