@@ -111,6 +111,8 @@ The source project Word report contains the original live-test screenshots. **Th
 
 See [TESTING.md](TESTING.md) for validation commands, observed errors and checkpoints.
 
+**[Read detailed observed proof that SOARTest07 was deleted →](RESULTS.md)**
+
 ## 7. Results and discussion
 
 The verified account was detected, submitted for human review, removed after approval, and independently found absent on Windows. The subsequent Wazuh deletion event provides a separate audit signal. These are stronger observations than an HTTP response or an n8n node's green execution check alone.
