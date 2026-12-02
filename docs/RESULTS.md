@@ -1,83 +1,94 @@
-# Live Test Results — Verified Account Deletion
+# AutoSentrix — Live Test Results & Original Screenshot Evidence
 
-**Test date:** 2 December 2026  
-**Platform:** Windows 11 host `10.0.2.8`, Wazuh Manager `10.0.2.6`, n8n `10.0.2.7`
+**Status: Verified successful deletion of the disposable Windows local account `SOARTest07`.**  
+**Test date:** 2 December 2026 · **Windows:** `10.0.2.8` · **Wazuh Manager:** `10.0.2.6` · **n8n:** `10.0.2.7`
 
-## Final status: SUCCESS
+> All images shown below are **original project/lab screenshots at their source resolution** — not AI-generated examples or tiny reconstructions. They are not evidence of production readiness. Open any image in a new tab for a larger view.
 
-The disposable Windows account **`SOARTest07` was deleted** in the controlled AutoSentrix lab. This is supported by the SSH node output, an independent Windows PowerShell check, and the Wazuh account-deletion event.
+## Full n8n workflow
 
-### Evidence 1 — Account creation
+![The actual seven-node n8n incident response workflow](images/n8n-workflow.png)
 
-Executed in an Administrator PowerShell session on the Windows victim:
+The live sequence was: **Webhook → If → Gmail Approval → approval check → Account Safety Check → Edit Fields → SSH Command**. The older Manual Trigger was disconnected from SSH in the verified run.
+
+## Original live-test screenshots, step by step
+
+### 1 — Create the disposable Windows test account
+
+On the Windows victim, an administrator ran:
 
 ```powershell
 net user SOARTest07 * /add
 ```
 
-Observed: `The command completed successfully.`
+![Windows account SOARTest07 created successfully](images/windows-test-account-created.jpg)
 
-### Evidence 2 — Wazuh detection
+**Observed:** `The command completed successfully.`
 
-Wazuh rule **100301** matched Windows Security Event **4720** (user account created). It reported:
+### 2 — Wazuh detects account creation (Event 4720)
+
+![Wazuh threat hunting dashboard showing rule 100301](images/wazuh-detection-4720.png)
+
+**Observed:** Windows Security Event **4720**, matched by Wazuh custom rule **100301**.
+
+### 3 — Inspect the account identity in the Wazuh alert
+
+![Wazuh alert document showing SOARTest07 target SID and Event 4720](images/wazuh-account-identity.png)
+
+**Observed target:** Account `SOARTest07`, with the SID `S-1-5-21-1024240460-4083470342-2122394320-1022`. The Windows field is `data.win.eventdata.targetSid`.
+
+### 4 — Gmail receives the approval request
+
+![Original Gmail security approval request with SOARTest07 details](images/gmail-approval-request.png)
+
+**Observed:** Email contained account name, SID, agent name/IP, rule ID and the event details.
+
+### 5 — Human chooses Approve Delete
+
+![Original Gmail Approve Delete and Reject buttons](images/gmail-approve-delete.jpg)
+
+**Observed:** The operator selected **Approve Delete**. A rejected request does not reach the destructive SSH action.
+
+### 6 — n8n SSH executes and reports successful deletion
+
+![Original n8n SSH output: code 0, SUCCESS Deleted account SOARTest07](images/ssh-deletion-success.png)
+
+**Actual output:**
 
 ```text
-Agent: Windows-Victim
-Agent IP: 10.0.2.8
-Target Username: SOARTest07
-Target SID: S-1-5-21-1024240460-4083470342-2122394320-1022
-Rule ID: 100301
-Event ID: 4720
+code: 0
+stdout: SUCCESS: Deleted account SOARTest07
+SID: S-1-5-21-1024240460-4083470342-2122394320-1022
+stderr: ""
 ```
 
-### Evidence 3 — Gmail human approval
+This is a recorded lab output, **not a simulated command result**.
 
-The n8n Gmail approval email included the target username, SID, agent details and the controls **Approve Delete** / **Reject**. In the observed test the operator selected **Approve Delete**.
+### 7 — Independent Windows verification: user not found
 
-### Evidence 4 — SSH command success
+![Original Windows PowerShell output: SOARTest07 was not found](images/windows-user-not-found.png)
 
-This output was observed on the n8n SSH node (not a hypothetical result):
-
-```json
-{
-  "code": 0,
-  "signal": null,
-  "stdout": "SUCCESS: Deleted account SOARTest07\nSID: S-1-5-21-1024240460-4083470342-2122394320-1022",
-  "stderr": ""
-}
-```
-
-### Evidence 5 — Independent Windows confirmation
-
-After the SSH action, Windows PowerShell was used to query the account:
+**Command:**
 
 ```powershell
 Get-LocalUser -Name SOARTest07
 ```
 
-Observed:
+**Observed:** `User SOARTest07 was not found.` This independently supports the deletion result.
 
-```text
-Get-LocalUser : User SOARTest07 was not found.
-```
+### 8 — Wazuh dashboard shows account deletion activity
 
-**Interpretation:** The account was no longer present on Windows; the evidence does not rely on an n8n success marker alone.
+![Original Wazuh dashboard showing account deletion event rule 60111](images/wazuh-deletion-dashboard.png)
 
-### Evidence 6 — Wazuh deletion audit trail
+**Observed:** Wazuh account-deletion activity was recorded under rule **60111**.
 
-Wazuh received **Windows Event ID 4726** (user account deleted), associated with rule **60111**. The deletion event named `SOARTest07`.
+### 9 — Detailed deletion audit record (Windows Event 4726)
 
-### Original Wazuh account-deletion screenshot (Event 4726)
+![Original Wazuh document details: SOARTest07 user account deleted Event 4726](images/wazuh-event-4726-details.webp)
 
-![Wazuh Document Details showing SOARTest07 target SID and Event 4726](images/wazuh-event-4726-deletion-proof.png)
+This is the key Windows deletion-audit screenshot. It shows:
 
-*Figure: High-contrast PNG derived from the original Wazuh Document Details screenshot supplied by the project author. The screenshot shows `SOARTest07`, Event ID `4726`, and the Windows message “A user account was deleted.”*
-
-### Exact fields from the original Wazuh Event 4726 screenshot
-
-The screenshot supplied with the project report shows the following **actual Wazuh Document Details** (not a reconstruction):
-
-| Wazuh field | Observed value |
+| Wazuh event field | Verified value |
 |---|---|
 | `data.win.eventdata.targetUserName` | `SOARTest07` |
 | `data.win.eventdata.targetSid` | `S-1-5-21-1024240460-4083470342-2122394320-1022` |
@@ -88,46 +99,16 @@ The screenshot supplied with the project report shows the following **actual Waz
 | `data.win.system.eventRecordID` | `109012` |
 | `data.win.system.message` | `A user account was deleted.` |
 
-**Evidence interpretation:** the screenshot identifies the same `SOARTest07` account and SID as the approved deletion, with the Windows audit event for user-account deletion. Together with Windows `UserNotFound`, this corroborates the successful removal.
+## Final conclusion
 
-**Screenshot file status:** a high-contrast copy of the original Event 4726 screenshot is embedded above. The SSH, PowerShell and Wazuh dashboard screenshots are now also published. Gmail approval screenshots have not yet been embedded.
+**The account was successfully deleted in the controlled lab.** This finding is supported by three independent signals:
 
-## Live Test — Original Screenshot Evidence
+1. **SSH execution:** `code: 0` and explicit `SUCCESS: Deleted account SOARTest07`.
+2. **Windows state:** `Get-LocalUser -Name SOARTest07` returned **user not found**.
+3. **Security audit:** Windows Event **4726**, naming the same account and SID, was visible in Wazuh.
 
-The following are **optimized image copies/crops of the project's actual lab screenshots**, not simulated results. The SSH image focuses on the output pane; the Wazuh dashboard image is resized for GitHub. The original full-resolution source is preserved in the project report.
+The screenshot evidence documents a successful **single authorized disposable-account test**. It does **not** establish that the current HTTP webhook, administrator-level SSH credential or email approval binding is safe for use in production. See [Security Limitations](SECURITY.md).
 
-### Screenshot 1 — n8n SSH success: account deleted
+---
 
-![n8n SSH node success with code zero and SOARTest07 deletion](images/image13.webp)
-
-**Observed:** SSH node returned `code: 0` and `SUCCESS: Deleted account SOARTest07`.
-
-### Screenshot 2 — Independent Windows PowerShell confirmation
-
-![Windows PowerShell Get-LocalUser SOARTest07 returned user not found](images/image14.webp)
-
-**Observed:** `Get-LocalUser -Name SOARTest07` returned *User was not found*.
-
-### Screenshot 3 — Wazuh deletion-event dashboard
-
-![Wazuh dashboard account deletion event rule 60111](images/image15.webp)
-
-**Observed:** Wazuh rule `60111` reports account deletion/disable events. See the detailed **Event 4726** screenshot below for exact `SOARTest07` identity and event metadata.
-
-## Screenshot provenance
-
-Original screenshots of all six checkpoints are embedded in the **AutoSentrix Professional / Illustrated Academic Word reports**, including:
-
-- Windows PowerShell: account creation and account absent
-- Wazuh: Event 4720 and target SID
-- Gmail: alert and **Approve Delete**
-- n8n: SSH `code: 0` and `SUCCESS` message
-- Wazuh: Event 4726
-
-**The SSH success, Windows not-found, Wazuh dashboard, and detailed Event 4726 screenshots are now in this repository.** Do not call any diagram or retyped command output a screenshot of the historical experiment.
-
-## Result interpretation
-
-The end-to-end lab test succeeded for the disposable account `SOARTest07`. It does **not** establish production readiness: webhook request authentication, least-privilege SSH execution and incident-bound approvals still require hardening.
-
-[Back to Full Report](FULL_PROJECT_REPORT.md) | [Testing walkthrough](TESTING.md) | [Security limitations](SECURITY.md)
+**Continue reading:** [Full Project Report](FULL_PROJECT_REPORT.md) · [Step-by-Step Reproduction](REPRODUCE.md) · [Seven-node n8n Setup](N8N_WORKFLOW.md) · [Security Limitations](SECURITY.md)
