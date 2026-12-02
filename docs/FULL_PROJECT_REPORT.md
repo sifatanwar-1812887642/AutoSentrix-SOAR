@@ -107,7 +107,7 @@ The following are **observed results of the original laboratory test**, not simu
 | **07** | Check Windows independently | `Get-LocalUser -Name SOARTest07` returned **user not found** |
 | **08** | Corroborate audit trail | Wazuh showed Windows Event **4726** for account deletion |
 
-The source project Word report contains the original live-test screenshots. **The original Wazuh Event 4726 screenshot is now published in the [Results page](RESULTS.md); the other test screenshots have not yet been embedded.** Do not interpret the architecture illustration as a real screenshot.
+The source project Word report contains the original live-test screenshots. **The original Wazuh Event 4726 screenshot is now published in the [Results page](RESULTS.md); the SSH success, Windows PowerShell not-found, and Wazuh dashboard screenshots are now also embedded on the Results page. Gmail approval screenshots are not yet embedded.** Do not interpret the architecture illustration as a real screenshot.
 
 See [TESTING.md](TESTING.md) for validation commands, observed errors and checkpoints.
 
