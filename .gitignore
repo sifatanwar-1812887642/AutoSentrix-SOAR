@@ -1,0 +1,20 @@
+# Secrets and local data
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+credentials*
+secrets*
+*.sqlite
+*.db
+data/
+node_modules/
+__pycache__/
+*.pyc
+# Avoid uploading unredacted incident/export data
+raw-alerts/
+private-screenshots/
+*.log
