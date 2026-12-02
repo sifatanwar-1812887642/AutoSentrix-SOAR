@@ -10,13 +10,13 @@ AutoSentrix is a cybersecurity lab project integrating **Wazuh SIEM**, **n8n SOA
 
 **[📘 READ THE FULL AUTOSENTRIX PROJECT REPORT](docs/FULL_PROJECT_REPORT.md)**
 
-**[✅ VERIFIED RESULT: SOARTest07 was deleted](docs/RESULTS.md)** — view the actual SSH success output, Windows *UserNotFound* result and Wazuh Event 4726 evidence.
+**[✅ VERIFIED RESULT + ORIGINAL SCREENSHOTS: SOARTest07 was deleted](docs/RESULTS.md)** — view the actual SSH success output, Windows *UserNotFound* result and Wazuh Event 4726 evidence.
 
 The report includes **abstract, objectives, architecture, methodology, laboratory setup, seven-node workflow, exact source-code links, step-by-step reproduction, eight live-test checkpoints, results, limitations and future work**.
 
 For hands-on reproduction: **[Step-by-Step Installation](docs/REPRODUCE.md)** · **[Configure n8n](docs/N8N_WORKFLOW.md)** · **[Live-Test Evidence](docs/TESTING.md)**.
 
-> **Image note:** The repository currently contains an architecture SVG. The **Wazuh Event 4726 screenshot** is now available on the [Results page](docs/RESULTS.md). SSH success, Windows Account Not Found, and Wazuh dashboard screenshots are also available on the [Results page](docs/RESULTS.md). Gmail approval screenshots and the 27-page Word report remain outside GitHub. The testing guide provides the recorded outcomes and verification commands.
+> **Original live-test screenshots:** [View all 10 full-resolution screenshots and their results](docs/RESULTS.md), including Event 4720, Event 4726, Gmail approval, SSH success and Windows user-not-found.
 
 ## Verified result
 
@@ -26,7 +26,7 @@ On **2 December 2026**, the lab created test account **SOARTest07** on Windows. 
 
 ![AutoSentrix system architecture](images/autosentrix-architecture.svg)
 
-**Note:** The original live-test screenshots (Wazuh, n8n, Gmail and Windows) are not yet uploaded to the repository. The diagram below is schematic, not a screenshot.
+**Evidence:** The actual Wazuh, n8n, Gmail and Windows screenshots are [published in the Live Test Results Gallery](docs/RESULTS.md). The architecture diagram below is schematic.
 
 
 ```mermaid
