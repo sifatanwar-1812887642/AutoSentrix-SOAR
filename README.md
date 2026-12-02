@@ -10,6 +10,8 @@ AutoSentrix is a cybersecurity lab project integrating **Wazuh SIEM**, **n8n SOA
 
 **[📘 READ THE FULL AUTOSENTRIX PROJECT REPORT](docs/FULL_PROJECT_REPORT.md)**
 
+**[✅ VERIFIED RESULT: SOARTest07 was deleted](docs/RESULTS.md)** — view the actual SSH success output, Windows *UserNotFound* result and Wazuh Event 4726 evidence.
+
 The report includes **abstract, objectives, architecture, methodology, laboratory setup, seven-node workflow, exact source-code links, step-by-step reproduction, eight live-test checkpoints, results, limitations and future work**.
 
 For hands-on reproduction: **[Step-by-Step Installation](docs/REPRODUCE.md)** · **[Configure n8n](docs/N8N_WORKFLOW.md)** · **[Live-Test Evidence](docs/TESTING.md)**.
