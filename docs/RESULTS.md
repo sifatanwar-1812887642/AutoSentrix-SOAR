@@ -90,7 +90,29 @@ The screenshot supplied with the project report shows the following **actual Waz
 
 **Evidence interpretation:** the screenshot identifies the same `SOARTest07` account and SID as the approved deletion, with the Windows audit event for user-account deletion. Together with Windows `UserNotFound`, this corroborates the successful removal.
 
-**Screenshot file status:** a high-contrast copy of the original Event 4726 screenshot is embedded above. Other step screenshots (Gmail, SSH, Windows PowerShell) still need to be published as separate image files.
+**Screenshot file status:** a high-contrast copy of the original Event 4726 screenshot is embedded above. The SSH, PowerShell and Wazuh dashboard screenshots are now also published. Gmail approval screenshots have not yet been embedded.
+
+## Live Test — Original Screenshot Evidence
+
+The following are **optimized image copies/crops of the project's actual lab screenshots**, not simulated results. The SSH image focuses on the output pane; the Wazuh dashboard image is resized for GitHub. The original full-resolution source is preserved in the project report.
+
+### Screenshot 1 — n8n SSH success: account deleted
+
+![n8n SSH node success with code zero and SOARTest07 deletion](images/image13.webp)
+
+**Observed:** SSH node returned `code: 0` and `SUCCESS: Deleted account SOARTest07`.
+
+### Screenshot 2 — Independent Windows PowerShell confirmation
+
+![Windows PowerShell Get-LocalUser SOARTest07 returned user not found](images/image14.webp)
+
+**Observed:** `Get-LocalUser -Name SOARTest07` returned *User was not found*.
+
+### Screenshot 3 — Wazuh deletion-event dashboard
+
+![Wazuh dashboard account deletion event rule 60111](images/image15.webp)
+
+**Observed:** Wazuh rule `60111` reports account deletion/disable events. See the detailed **Event 4726** screenshot below for exact `SOARTest07` identity and event metadata.
 
 ## Screenshot provenance
 
@@ -102,7 +124,7 @@ Original screenshots of all six checkpoints are embedded in the **AutoSentrix Pr
 - n8n: SSH `code: 0` and `SUCCESS` message
 - Wazuh: Event 4726
 
-**The Wazuh Event 4726 screenshot is now available above. The remaining live-test screenshots have not yet been uploaded as separate files to this GitHub repository.** Do not call any diagram or retyped command output a screenshot of the historical experiment.
+**The SSH success, Windows not-found, Wazuh dashboard, and detailed Event 4726 screenshots are now in this repository.** Do not call any diagram or retyped command output a screenshot of the historical experiment.
 
 ## Result interpretation
 
