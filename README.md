@@ -8,11 +8,11 @@ AutoSentrix is a cybersecurity lab project integrating **Wazuh SIEM**, **n8n SOA
 
 ## Verified result
 
-On **2 December 2026**, the lab created test account **SOARTest07** on Windows. Wazuh rule **100301** detected account creation, n8n delivered the Gmail approval request, and the approved SSH action returned \`code: 0\` and \`SUCCESS: Deleted account SOARTest07\`. An independent \`Get-LocalUser -Name SOARTest07\` check returned *user not found*. The Wazuh dashboard also showed the subsequent **4726** deletion event.
+On **2 December 2026**, the lab created test account **SOARTest07** on Windows. Wazuh rule **100301** detected account creation, n8n delivered the Gmail approval request, and the approved SSH action returned `code: 0` and `SUCCESS: Deleted account SOARTest07`. An independent `Get-LocalUser -Name SOARTest07` check returned *user not found*. The Wazuh dashboard also showed the subsequent **4726** deletion event.
 
 ## System architecture
 
-\`\`\`mermaid
+```mermaid
 flowchart TD
     W["Windows 11 Victim\n10.0.2.8"] -->|"Security Event 4720"| M["Wazuh Manager\n10.0.2.6\nRule 100301"]
     M -->|"custom-n8n-response\nHTTP POST JSON"| H["n8n Webhook\n10.0.2.7:5678\n/wazuh-response"]
@@ -25,28 +25,28 @@ flowchart TD
     S -->|No| STOP
     S -->|Yes| SSH["SSH -> Windows PowerShell\nRemove-LocalUser"]
     SSH --> V["Confirm account absent\nand Event 4726"]
-\`\`\`
+```
 
 ## Lab machines
 
 | Host | IP | Role |
 |---|---|---|
-| Ubuntu / Wazuh Manager | \`10.0.2.6\` | Wazuh manager, custom rule and integration |
-| Ubuntu / n8n | \`10.0.2.7\` | Docker-based n8n workflow, Gmail approvals |
-| Windows 11 | \`10.0.2.8\` | Wazuh Agent \`Windows-Victim\` (ID 004), SSH target |
+| Ubuntu / Wazuh Manager | `10.0.2.6` | Wazuh manager, custom rule and integration |
+| Ubuntu / n8n | `10.0.2.7` | Docker-based n8n workflow, Gmail approvals |
+| Windows 11 | `10.0.2.8` | Wazuh Agent `Windows-Victim` (ID 004), SSH target |
 
-The original lab used VirtualBox NAT Network \`10.0.2.0/24\` and the \`Asia/Dhaka\` time zone.
+The original lab used VirtualBox NAT Network `10.0.2.0/24` and the `Asia/Dhaka` time zone.
 
 ## n8n workflow: exactly 7 active nodes
 
 | Order | Node | Role |
 |---|---|---|
-| 1 | **Webhook** | POST \`/webhook/wazuh-response\`, source-IP allowlist \`10.0.2.6\` |
-| 2 | **If** | Wazuh rule \`100301\` and username non-empty |
+| 1 | **Webhook** | POST `/webhook/wazuh-response`, source-IP allowlist `10.0.2.6` |
+| 2 | **If** | Wazuh rule `100301` and username non-empty |
 | 3 | **Send message and wait for response** (Gmail) | Account name, SID and event details; **Approve Delete / Reject** |
-| 4 | **approval check** (If) | \`{{$json.data.approved}}\` is true |
-| 5 | **Account Safety Check** (If) | Rule \`100301\`, username present, event \`4720\` |
-| 6 | **Edit Fields** | \`DELETE_ACCOUNT\`, dynamic username, \`PENDING_DELETE\`, approval |
+| 4 | **approval check** (If) | `{{$json.data.approved}}` is true |
+| 5 | **Account Safety Check** (If) | Rule `100301`, username present, event `4720` |
+| 6 | **Edit Fields** | `DELETE_ACCOUNT`, dynamic username, `PENDING_DELETE`, approval |
 | 7 | **Execute a command** (SSH) | Check approval/SID/protected accounts, then delete |
 
 The **False** branches must not reach SSH. A testing-only **Manual Trigger** was disconnected from SSH before the successful live test.
@@ -63,7 +63,7 @@ The **False** branches must not reach SSH. A testing-only **Manual Trigger** was
 - [Lab-only PowerShell response logic](windows/approved-account-delete.ps1)
 - [Example n8n Compose file](n8n/compose.example.yml)
 
-**Important:** \`compose.example.yml\` is a reproducible example, not a recovered copy of the exact historical Compose file. Likewise this repository documents the workflow; it does **not** contain an imported n8n export JSON. Build the seven nodes following the walkthrough or export a sanitized workflow from your own n8n instance.
+**Important:** `compose.example.yml` is a reproducible example, not a recovered copy of the exact historical Compose file. Likewise this repository documents the workflow; it does **not** contain an imported n8n export JSON. Build the seven nodes following the walkthrough or export a sanitized workflow from your own n8n instance.
 
 ## Do not commit credentials
 
