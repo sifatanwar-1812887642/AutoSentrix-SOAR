@@ -12,6 +12,11 @@ On **2 December 2026**, the lab created test account **SOARTest07** on Windows. 
 
 ## System architecture
 
+![AutoSentrix system architecture](images/autosentrix-architecture.svg)
+
+**Note:** The original live-test screenshots (Wazuh, n8n, Gmail and Windows) are not yet uploaded to the repository. The diagram below is schematic, not a screenshot.
+
+
 ```mermaid
 flowchart TD
     W["Windows 11 Victim\n10.0.2.8"] -->|"Security Event 4720"| M["Wazuh Manager\n10.0.2.6\nRule 100301"]
