@@ -68,6 +68,58 @@ created account should be deleted.</p>
 and additional safety validation.</p>
 ```
 
+## Email configuration — SMTP notifications and Gmail approval
+
+The project used two related but distinct email configurations:
+
+- **Earlier notification test:** n8n **Send Email** node with **Gmail SMTP + Google App Password**. Successful delivery was tested.
+- **Final AutoSentrix response:** **Gmail → Send message and wait for response** node with **Approve Delete / Reject**. The exact historical credential authentication method for this final Gmail node was not documented; check the node's credential settings before recreating it. **SMTP App Password settings are not interchangeable with Gmail OAuth2 credentials.**
+
+### A. Create and manage the Google App Password (SMTP)
+
+1. Sign in to the Google account used to send lab notifications.
+2. Open [Google Account Security](https://myaccount.google.com/security) and enable **2-Step Verification**.
+3. Go to [Google App Passwords](https://myaccount.google.com/apppasswords). If the option is missing, the Google account may not be eligible or an administrator may restrict it.
+4. Create a new App Password with a descriptive label such as `n8n-SOAR`.
+5. Copy the newly generated **16-character App Password** when shown. This is **not** your regular Gmail login password.
+6. Do **not** store the secret in GitHub, a screenshot, exported workflow JSON or documentation.
+
+**Forgot the old password?** Google generally does not display an existing App Password again. Generate a replacement, update n8n SMTP credentials, send a test email, and only then revoke the old unused App Password. Do not unnecessarily change a working credential.
+
+### B. Configure n8n SMTP Email Notification
+
+1. Open n8n at `http://10.0.2.7:5678` in the isolated lab.
+2. Open **Credentials**, choose **SMTP** (or create an SMTP credential from a **Send Email** node).
+3. Configure:
+
+   | Credential field | Lab configuration |
+   |---|---|
+   | Host | `smtp.gmail.com` |
+   | Port | `465` |
+   | SSL/TLS / Secure | **Enabled** |
+   | User | Full Gmail sender address |
+   | Password | Newly generated **Google App Password** |
+   | Client Host Name | Leave blank unless your setup requires one |
+
+4. Save the credential. In **Send Email**, select the SMTP credential, set **From** to the sender's Gmail address, **To** to an authorized test mailbox, and fill in a test **Subject** and **Text/HTML** body.
+5. Run only a harmless **send-email test**, then check inbox and spam. Successful delivery validates SMTP, not account-remediation approval.
+
+### C. Configure the FINAL Gmail approval email
+
+The successful seven-node AutoSentrix workflow uses **Gmail → Send message and wait for response**, not the earlier standalone SMTP Send Email notification node.
+
+1. In the final workflow open **Send message and wait for response**.
+2. Set the node's **Gmail Credential** to an authorized connected Gmail account. If the credential type is **Gmail OAuth2**, sign in/authorize through its connection flow; do **not** enter an SMTP App Password into OAuth2 fields.
+3. Set **Response Type = Approval** and **Type of Approval = Approve and Disapprove**.
+4. Set **Approve Button Label = Approve Delete** and **Disapprove Button Label = Reject**.
+5. Set the email recipient and subject. Use the dynamic security-alert HTML documented in **Section 3 below**, including the `targetUserName` and `targetSid` expressions.
+6. Save and test safely with the Windows deletion SSH action **disabled/replaced by a read-only command**. The Gmail node should **wait for the recipient's response**; after approval, the next **approval check** IF must evaluate `{{ $json.data.approved }}`.
+7. **Reject** must end without reaching SSH. Only an approved and validated disposable test account should ever reach the deletion path.
+
+**Key difference:** Google App Password belongs to the SMTP credential used by the earlier notification test; the final Gmail approval node must be configured with its own compatible credential type. The project's original final Gmail authentication mechanism was not preserved in the report, so this document does not guess it.
+
+---
+
 ## 4. approval check (If)
 Condition: `{{ $json.data.approved }}` → **is true**.
 
