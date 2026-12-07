@@ -269,6 +269,9 @@ Connect **True** → Gmail; leave **False** disconnected.
 
 ### Step 12 — Configure Gmail credentials privately
 
+**Full walkthrough:** [Gmail SMTP App Password creation, SMTP Send Email settings and final Gmail Approval credential setup](N8N_WORKFLOW.md#email-configuration--smtp-notifications-and-gmail-approval). Follow this before setting up the approval node.
+
+
 **Where:** n8n → Gmail node → Credentials → Create/Connect a supported Gmail credential.
 
 Configure the mailbox and recipient in the n8n UI according to the credential type available in your deployment. Test email sending to your own lab mailbox first. Do **not** paste Gmail Password, App Password, OAuth token, or SMTP secret into GitHub.
